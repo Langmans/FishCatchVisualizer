@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>The catch window at Crystal Lake with four kinds of fish, the chat line for a first catch there, and the item tooltip of Raw Brilliant Smallfish with the places it was caught</title>
+  <defs>
+    <linearGradient id="tt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1028" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#050918" stop-opacity="0.96"/>
+    </linearGradient>
+    <!-- Lake water behind the see-through window -->
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b4a5c"/>
+      <stop offset="1" stop-color="#1d3340"/>
+    </linearGradient>
+    <style>
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .title { fill: #ffd100; font-size: 14px; }
+      .sub { fill: #ffffff; font-size: 11px; }
+      .btn { fill: #1a1a1a; stroke: #555555; stroke-width: 1; }
+      .btnOn { fill: #3a3010; stroke: #ffd100; stroke-width: 1; }
+      .btnText { fill: #d8d8e0; font-size: 11px; text-anchor: middle; }
+      .btnTextOn { fill: #ffd100; font-size: 11px; text-anchor: middle; }
+      .barBg { fill: #000000; fill-opacity: 0.5; }
+      .bar { fill: #4db3ff; }
+      .item { fill: #ffffff; paint-order: stroke; stroke: #000000; stroke-width: 2.5; }
+      .nums { fill: #ffffff; text-anchor: end; paint-order: stroke; stroke: #000000; stroke-width: 2.5; }
+      .new { fill: #40ff40; }
+      .box { fill: url(#tt); stroke: #8c8c8c; stroke-width: 2; }
+      .ttItem { fill: #ffffff; font-size: 14px; }
+      .head { fill: #ffd100; }
+      .place { fill: #ffffff; }
+      .share { fill: #ffffff; text-anchor: end; }
+      .grey { fill: #b0b0b0; }
+      .chatBox { fill: #000000; fill-opacity: 0.45; }
+      .chat { fill: #ffff9f; }
+      .link { fill: #ffffff; }
+      .note { fill: #8a8fa3; font-size: 11px; }
+    </style>
+  </defs>
+  <rect width="880" height="380" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="36">The catch window, with a fishing pole in hand</text>
+  <text class="col" x="480" y="36">An item's tooltip</text>
+
+  <!-- The window over the water: see-through, title, subtitle, view buttons, a bar per item -->
+  <rect x="20" y="52" width="420" height="230" rx="6" fill="url(#water)"/>
+  <rect x="36" y="64" width="388" height="206" rx="3" fill="#000000" fill-opacity="0.25"/>
+  <text class="title" x="46" y="86">Crystal Lake</text>
+  <text class="sub" x="46" y="104">Elwynn Forest · 47 caught · 4/5 kinds</text>
+
+  <rect class="btnOn" x="46" y="114" width="70" height="20" rx="3"/><text class="btnTextOn" x="81" y="128">Session</text>
+  <rect class="btn" x="120" y="114" width="80" height="20" rx="3"/><text class="btnText" x="160" y="128">Character</text>
+  <rect class="btn" x="204" y="114" width="44" height="20" rx="3"/><text class="btnText" x="226" y="128">All</text>
+  <rect class="btn" x="252" y="114" width="56" height="20" rx="3"/><text class="btnText" x="280" y="128">Guild</text>
+
+  <!-- Bars: 368 wide at most, filled by the item's share of what was caught here -->
+  <rect class="barBg" x="46" y="146" width="368" height="22"/>
+  <rect class="bar" x="46" y="146" width="166" height="22"/>
+  <text class="item" x="52" y="161">Raw Brilliant Smallfish</text><text class="nums" x="408" y="161">21 · 45%</text>
+
+  <rect class="barBg" x="46" y="174" width="368" height="22"/>
+  <rect class="bar" x="46" y="174" width="140" height="22"/>
+  <text class="item" x="52" y="189">Raw Longjaw Mud Snapper</text><text class="nums" x="408" y="189">18 · 38%</text>
+
+  <rect class="barBg" x="46" y="202" width="368" height="22"/>
+  <rect class="bar" x="46" y="202" width="48" height="22"/>
+  <text class="item" x="52" y="217">Sickly Looking Fish</text><text class="nums" x="408" y="217">6 · 13%</text>
+
+  <rect class="barBg" x="46" y="230" width="368" height="22"/>
+  <rect class="bar" x="46" y="230" width="15" height="22"/>
+  <text class="item" x="52" y="245">Raw Rainbow Fin Albacore</text><text class="nums" x="408" y="245"><tspan class="new">new </tspan>2 · 4%</text>
+
+  <!-- The chat line for the first catch of an item at a place, over the whole account -->
+  <rect class="chatBox" x="20" y="300" width="420" height="44" rx="3"/>
+  <text class="chat" x="28" y="317">New here: <tspan class="link">[Raw Rainbow Fin Albacore]</tspan> in</text>
+  <text class="chat" x="28" y="335">Crystal Lake, Elwynn Forest</text>
+
+  <!-- The item tooltip: best spots first, then the biggest stack and when it bites -->
+  <rect class="box" x="480" y="52" width="380" height="166" rx="4"/>
+  <text class="ttItem" x="492" y="74">Raw Brilliant Smallfish</text>
+  <text class="grey" x="492" y="92">Item Level 5</text>
+  <text class="head" x="492" y="114">Caught at</text>
+  <text class="place" x="492" y="132">Crystal Lake, Elwynn Forest</text><text class="share" x="848" y="132">45% (21)</text>
+  <text class="place" x="492" y="150">Stone Cairn Lake, Elwynn Forest</text><text class="share" x="848" y="150">31% (9)</text>
+  <text class="place" x="492" y="168">Lake Everstill, Redridge Mountains</text><text class="share" x="848" y="168">12% (4)</text>
+  <text class="head" x="492" y="190">Biggest stack: 3 (Crystal Lake, Elwynn Forest)</text>
+  <text class="head" x="492" y="208">Only by day</text>
+
+  <text class="note" x="480" y="244">A place's share: of everything caught there, how much</text>
+  <text class="note" x="480" y="260">was this item, and how many.</text>
+  <text class="note" x="480" y="290">The buttons pick whose catches the window counts:</text>
+  <text class="note" x="480" y="306">this session, this character, all your characters,</text>
+  <text class="note" x="480" y="322">or all of them plus your guild.</text>
+</svg>
