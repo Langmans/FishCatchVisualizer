@@ -77,7 +77,7 @@
 ---@field OnLoot fun(self: Addon, event: string)
 ---@field Log fun(self: Addon, kind: "error"|"warn"|"info"|"debug", msg: string, ...: any)
 ---@field Count fun(self: Addon, name: string)
----@field HasOAPDebug fun(): boolean
+---@field HasDebugAddon fun(): boolean
 ---@field ApplyDebugLevel fun(self: Addon)
 ---@field SetDebugLevel fun(self: Addon, value: string)
 ---@field debugLevels table<string, number>

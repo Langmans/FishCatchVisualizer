@@ -19,3 +19,4 @@
 - Records: biggest stack per item, most catches in a session, longest session.
 - A data broker object with the session's catches, the rarest catch here and the records.
 - Sharing catch counts with the guild, with a Guild view in the window.
+- With _DebugLog installed, a tab under `/dl` with the log lines OAP Debug gets.

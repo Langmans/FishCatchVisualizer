@@ -94,7 +94,7 @@ describe("OAP Debug", function()
 
     it("sends nothing without OAP Debug", function()
         local client = NewClient():login()
-        assert.is_false(client.Addon.HasOAPDebug())
+        assert.is_false(client.Addon.HasDebugAddon())
         client.Addon:Log("error", "nobody listens")
         client.Addon:Count("catches")
         assert.are.same({}, client.errors)
@@ -157,5 +157,46 @@ describe("OAP Debug", function()
             assert.truthy(logged(calls, "info", "guild: counts from {1} kept"))
             assert.truthy(logged(calls, "warn", "guild: counts from {1} dropped"))
         end)
+    end)
+end)
+
+describe("_DebugLog", function()
+    local lines
+    before_each(function()
+        lines = {}
+        _G.DLAPI = {
+            DebugLog = function(tab, format, ...)
+                lines[#lines + 1] = tab .. ": " .. format:format(...)
+            end,
+        }
+    end)
+    after_each(function()
+        _G.DLAPI = nil
+    end)
+
+    it("gets the log lines as text, without OAP Debug too", function()
+        local client = NewClient():login()
+        lines = {}
+        client.Addon:Log("warn", "guild: {1} dropped 100% of a | b ~8", "Bo")
+        client.Addon:Log("info", "{1} of {2}", 3, { b = 2, a = 1 })
+        client.Addon:Count("said")
+        assert.are.same({
+            "FishCatchVisualizer: WARN~guild~Bo dropped 100% of a || b ≈8",
+            "FishCatchVisualizer: 3 of {a=1, b=2}",
+        }, lines)
+        assert.is_true(client.Addon.HasDebugAddon())
+    end)
+
+    it("gets only what the level asks for", function()
+        local client = NewClient():login()
+        client.Addon:SetDebugLevel("errors")
+        lines = {}
+        client.Addon:Log("info", "quiet")
+        client.Addon:Log("error", "loud")
+        assert.are.same({ "FishCatchVisualizer: ERR~loud" }, lines)
+        client.Addon:SetDebugLevel("detailed")
+        lines = {}
+        client.Addon:Log("debug", "detail")
+        assert.are.same({ "FishCatchVisualizer: 2~detail" }, lines)
     end)
 end)

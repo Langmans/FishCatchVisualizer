@@ -348,7 +348,7 @@ function Addon:GetOptionsTable()
                                 type = "select",
                                 name = L.DEBUG_LEVEL,
                                 desc = function()
-                                    return Addon.HasOAPDebug() and L.DEBUG_DESC
+                                    return Addon.HasDebugAddon() and L.DEBUG_DESC
                                         or L.DEBUG_DESC .. " " .. L.DEBUG_MISSING
                                 end,
                                 order = 1,
