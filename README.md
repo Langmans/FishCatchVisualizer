@@ -3,6 +3,10 @@
 A WoW: Forever addon that logs every fish you catch in the **subzone** you caught it, per
 character and per fishing session.
 
+> [!NOTE]
+> **Inspiration:** I wanted to know which fish bite in which lake, river or sea. The fishing
+> addons I had kept a log, but none showed it on screen where I stood, so I made my own.
+
 ![The catch window at Crystal Lake: a bar per fish with how many and their share, the newest one marked "new", the chat line for that first catch, and Raw Brilliant Smallfish's tooltip with the places it was caught, its biggest stack and that it bites only by day.](media/catches.svg)
 
 - **Catch window.** With a fishing pole in hand, a small see-through window shows what you
