@@ -10,7 +10,7 @@ local _, ns = ...
 ---@type Addon
 local Addon = ns
 
-local ICON = "Interface\\Icons\\Trade_Fishing"
+local ICON = C_AddOns.GetAddOnMetadata(Addon.NAME, "IconTexture") --[[@as string]]
 local ERRORS, NORMAL, METRICS, DETAILED = 1, 2, 3, 4
 Addon.debugLevels = { errors = ERRORS, normal = NORMAL, metrics = METRICS, detailed = DETAILED }
 Addon.DEBUG_LEVEL_ORDER = { "errors", "normal", "metrics", "detailed" }

@@ -8,7 +8,7 @@ local _, ns = ...
 local Addon = ns
 local L = Addon.L
 
-local ICON = "Interface\\Icons\\Trade_Fishing"
+local ICON = C_AddOns.GetAddOnMetadata(Addon.NAME, "IconTexture") --[[@as string]]
 
 ---@param seconds number
 ---@return number

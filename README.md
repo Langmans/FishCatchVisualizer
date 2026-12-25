@@ -56,6 +56,10 @@ and health-break backdrops have no counterpart here: there is no unit.
 The same settings, plus the item tooltip, the guild and clearing the log, are in Esc > Options >
 AddOns > FishCatchVisualizer.
 
+## Options
+
+![The options of FishCatchVisualizer: Show; Place; Count the catches of; Bars; Size; Background opacity; Font; Text size; Outline; High quality text; Title colour; Text colour; and more](media/options.svg)
+
 ## Read more
 
 - [How it works](docs/01-how-it-works.md): what counts as a catch, seasons, records, the guild, the saved data and files.
