@@ -65,11 +65,12 @@
 ---@field messages { catch: string, newHere: string } public AceEvent messages
 ---@field session? AddonSession the session going on, while a pole is in hand
 ---@field fishing? boolean whether a pole was in hand at the last check
----@field editing? boolean whether Blizzard's Edit Mode is open
+---@field editing? boolean whether the player is moving frames
 ---@field SetupCommands fun(self: Addon)
 ---@field SetupOptions fun(self: Addon)
 ---@field SetupTooltip fun(self: Addon)
----@field SetupEditMode fun(self: Addon)
+---@field SetupPlaces fun(self: Addon)
+---@field WINDOW_SLIDERS table<"scale"|"alpha", AddonWindowSlider>
 ---@field OpenOptions fun(self: Addon)
 ---@field HasFishingPole fun(self: Addon): boolean
 ---@field UpdateCatchWindow fun(self: Addon)
@@ -146,11 +147,18 @@
 ---@field barInvert boolean the bar's and the background's colours swapped
 ---@field barReverseFill boolean the bars fill from the right
 ---@field barSmooth boolean the bars glide to a new length
+---@field mover? LibPutItThereWay what the windows are moved with; nil for the best there is
 ---@field layouts table<string, table<string, AddonWindowLayout>> per Edit Mode layout, per window key
+
+---@class AddonWindowSlider
+---@field name string
+---@field min number
+---@field max number
+---@field step number
 
 ---A window's place and look, every field set: Window.lua's defaults.
 ---@class AddonWindowLook
----@field point string
+---@field point FramePoint
 ---@field x number
 ---@field y number
 ---@field scale number
@@ -158,7 +166,8 @@
 
 ---A window's place and look in one Edit Mode layout; a missing field takes Window.lua's default.
 ---@class AddonWindowLayout
----@field point? string
+---@field point? FramePoint
+---@field relPoint? FramePoint
 ---@field x? number
 ---@field y? number
 ---@field scale? number
@@ -247,6 +256,8 @@
 ---A bar list window (Core\Window.lua).
 ---@class AddonWindow
 ---@field key string its key in the saved layouts
+---@field name string what the player sees while moving it
+---@field place LibPutItTherePlace
 ---@field frame BackdropTemplate|Frame
 ---@field topValue? number the first row's value, the most caught's share
 ---@field lineHeight number a line of text at the font size, also a button's height

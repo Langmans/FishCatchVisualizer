@@ -148,7 +148,12 @@ L.VIEW_MODE_CHAR = "This character"
 L.VIEW_MODE_ACCOUNT = "Every character"
 L.VIEW_MODE_GUILD = "Every character and the guild"
 L.ROWS = "Bars"
-L.EDIT_MODE_HINT = "Move the window, and set its size and opacity, in the game's Edit Mode (Esc > Edit Mode). Its dialog there has the Text settings below too."
+L.EDIT_MODE_HINT = "Move the window in the game's Edit Mode (Esc > Edit Mode). Its dialog there has its size, opacity and the Text settings below too."
+L.MOVE = "Move the window"
+L.MOVE_DESC = "Drag it where you want it; again to stop."
+L.MOVER = "Move it with"
+L.MOVER_DESC = "What you move the window with. Each keeps its own place, size and opacity."
+L.MOVER_CONFIRM = "This reloads the interface. Go on?"
 -- Settings window: the item tooltip's box.
 -- Settings window: the box for OAP Debug (a debug window addon; its name stays as it is).
 L.DEBUG = "OAP Debug and _DebugLog"

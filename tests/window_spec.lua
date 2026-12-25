@@ -215,4 +215,77 @@ describe("the catch window", function()
             assert.is_false(frame:IsShown())
         end)
     end)
+
+    describe("with ElvUI", function()
+        local client, window, E
+
+        ---The options' window box.
+        local function general()
+            local registry = LibStub("AceConfigRegistry-3.0")
+            local root = registry:GetOptionsTable("FishCatchVisualizer", "dialog", "test-1")
+            return root.args.general.args.window.args
+        end
+        local function start(profile)
+            client = NewClient({ elvui = true, saved = profile and { profiles = { Default = profile } } }):login()
+            window, E = client.Addon.catchWindow, ElvUI[1]
+        end
+
+        before_each(function()
+            start()
+        end)
+        after_each(function()
+            assert.are.same({}, client.errors)
+        end)
+
+        it("has a mover of ElvUI's, as large as the window is", function()
+            local _, holder = next(E.CreatedMovers)
+            assert.are.equal(client.Addon.L.WINDOW_CATCHES, holder.mover.text)
+            assert.are.same({ "RIGHT", UIParent, "RIGHT", -60, 120 }, holder.originPoint)
+            assert.are.equal(holder.parent, select(2, window.frame:GetPoint(1)))
+            assert.is_nil(client.editMode.frames[window.frame])
+            window.frame:SetHeight(200)
+            assert.are.equal(200, holder.parent.height)
+        end)
+
+        it("shows while it can be moved, by the button too", function()
+            assert.is_false(general().move.hidden())
+            general().move.func()
+            assert.is_true(window.frame:IsShown())
+            general().move.func()
+            assert.is_false(window.frame:IsShown())
+        end)
+
+        it("has its size and opacity in the options", function()
+            general().scale.set(nil, 1.5)
+            general().alpha.set(nil, 0.3)
+            assert.are.equal(1.5, window.frame.scale)
+            assert.are.equal(0.3, window.frame.backdropColor[4])
+            assert.are.equal(1.5, general().scale.get())
+            assert.are.equal(0.3, general().alpha.get())
+            local _, holder = next(E.CreatedMovers)
+            assert.are.equal(1.5 * window.frame.width, holder.parent.width)
+        end)
+
+        it("is moved in Edit Mode if you say so, after a reload", function()
+            local option = general().mover
+            assert.is_false(option.hidden())
+            assert.are.same({ elvui = "ElvUI", editmode = "Edit Mode" }, option.values())
+            assert.are.equal("elvui", option.get())
+            option.set({ "mover" }, "editmode")
+            assert.are.equal(1, client.reloads)
+            start({ mover = "editmode" })
+            assert.is_nil(next(E.CreatedMovers))
+            assert.is_table(client.editMode.frames[window.frame])
+            assert.is_true(general().move.hidden())
+        end)
+
+        it("forgets a place the other addon lets go of", function()
+            local place = window.place.options
+            place.set("elsewhere", { point = "TOP", relPoint = "CENTER", x = 1, y = 2 })
+            assert.are.equal("CENTER", place.get("elsewhere").relPoint)
+            place.set("elsewhere", nil)
+            assert.is_nil(place.get("elsewhere"))
+            assert.is_nil(place.get("nowhere"))
+        end)
+    end)
 end)

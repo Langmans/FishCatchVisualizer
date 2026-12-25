@@ -4,10 +4,11 @@ local _, ns = ...
 -- row of buttons, then one status bar per row with a label on the left and numbers on the right.
 -- It takes no mouse itself, so clicks go through to the world; only its buttons do.
 --
--- Position, scale and opacity live in Blizzard's Edit Mode through LibEditMode, per Edit Mode
--- layout: profile.layouts[layout name][window key] = { point, x, y, scale, alpha }, every field
--- falling back to DEFAULTS. The background is see-through by default, as Fishbringer's. The
--- appearance settings in the same dialog are the profile's (Core\Appearance.lua).
+-- The player moves it with what they move the rest with: ElvUI, EllesmereUI, BlizzMove or Blizzard's Edit
+-- Mode (LibPutItThere). Position, scale and opacity are kept for each, and in Edit Mode per layout:
+-- profile.layouts[spot][window key] = { point, x, y, scale, alpha }, every field falling back to
+-- DEFAULTS. The background is see-through by default, as Fishbringer's. The appearance settings in
+-- the Edit Mode dialog are the profile's (Core\Appearance.lua).
 
 ---@type Addon
 local Addon = ns
@@ -28,10 +29,16 @@ local BACKDROP = { bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interfac
 -- A window's place and look in a layout it has not been touched in.
 ---@type AddonWindowLook
 local DEFAULTS = { point = "RIGHT", x = -60, y = 120, scale = 1, alpha = 0 }
+-- The sliders for its look, there and in the options.
+---@type table<"scale"|"alpha", AddonWindowSlider>
+Addon.WINDOW_SLIDERS = {
+    scale = { name = L.SCALE, min = 0.5, max = 2, step = 0.05 },
+    alpha = { name = L.OPACITY, min = 0, max = 1, step = 0.05 },
+}
 -- How much larger than the other text the title is.
 local TITLE_LARGER = 2
 
----Every window made, so a new Edit Mode layout and a text change reach them all.
+---Every window made, so a text change reaches them all.
 ---@type AddonWindow[]
 local windows = {}
 Addon.windows = windows
@@ -50,15 +57,15 @@ local function Text(frame, font)
     return text
 end
 
----This window's saved fields in a layout, made when missing.
----@param layoutName string
+---This window's saved fields for a spot, made when missing.
+---@param spot string LibPutItThere's: an Edit Mode layout, or the addon that moves the window
 ---@return AddonWindowLayout
-function Window:Saved(layoutName)
+function Window:Saved(spot)
     local layouts = Addon.db.profile.layouts
-    local layout = layouts[layoutName]
+    local layout = layouts[spot]
     if not layout then
         layout = {}
-        layouts[layoutName] = layout
+        layouts[spot] = layout
     end
     local saved = layout[self.key]
     if not saved then
@@ -68,73 +75,78 @@ function Window:Saved(layoutName)
     return saved
 end
 
----Where the layout has the window and its look, each field the saved value or the default.
----Before the game has loaded a layout, the defaults.
----@param layoutName string?
----@return string point
----@return number x
----@return number y
----@return number scale
----@return number alpha
-function Window:Look(layoutName)
-    local layout = layoutName and Addon.db.profile.layouts[layoutName]
-    local saved = layout and layout[self.key] or DEFAULTS
-    return saved.point or DEFAULTS.point,
-        saved.x or DEFAULTS.x,
-        saved.y or DEFAULTS.y,
-        saved.scale or DEFAULTS.scale,
-        saved.alpha or DEFAULTS.alpha
+---Where the player put the window, nil for where it starts.
+---@param spot string
+---@return LibPutItThereSpot?
+function Window:Where(spot)
+    local layout = Addon.db.profile.layouts[spot]
+    local saved = layout and layout[self.key]
+    return saved and saved.point and saved --[[@as LibPutItThereSpot]] or nil
 end
 
----Puts the window where the layout has it, at its scale and opacity.
----@param layoutName string?
-function Window:ApplyLayout(layoutName)
-    self.layoutName = layoutName
+---Saves where the player moved the window, or forgets it.
+---@param spot string
+---@param where LibPutItThereSpot?
+function Window:SavePosition(spot, where)
+    local saved = self:Saved(spot)
+    if where then
+        saved.point, saved.relPoint, saved.x, saved.y = where.point, where.relPoint, where.x, where.y
+    else
+        saved.point, saved.relPoint, saved.x, saved.y = nil, nil, nil, nil
+    end
+end
+
+---The window's scale and opacity at a spot, each the saved value or the default.
+---@param spot string? the one in use without
+---@return number scale
+---@return number alpha
+function Window:Look(spot)
+    local layout = Addon.db.profile.layouts[spot or self.place:GetSpot()]
+    local saved = layout and layout[self.key]
+    return saved and saved.scale or DEFAULTS.scale, saved and saved.alpha or DEFAULTS.alpha
+end
+
+---Puts the window in its place, at its scale and opacity.
+function Window:ApplyLayout()
     local frame = self.frame
-    local point, x, y, scale, alpha = self:Look(layoutName)
-    frame:ClearAllPoints()
-    frame:SetPoint(point, UIParent, point, x, y)
+    local scale, alpha = self:Look()
     frame:SetScale(scale)
     frame:SetBackdropColor(0, 0, 0, alpha)
     frame:SetBackdropBorderColor(0, 0, 0, alpha)
+    self.place:Use()
 end
 
----Saves where the player moved the window in a layout.
----@param layoutName string
----@param point string
----@param x number
----@param y number
-function Window:SavePosition(layoutName, point, x, y)
-    local saved = self:Saved(layoutName)
-    saved.point, saved.x, saved.y = point, x, y
-    if layoutName == self.layoutName then self:ApplyLayout(layoutName) end
+---Changes the window's scale or opacity.
+---@param field "scale"|"alpha"
+---@param value number
+---@param spot string? the one in use without
+function Window:SetLook(field, value, spot)
+    self:Saved(spot or self.place:GetSpot())[field] = value
+    self:ApplyLayout()
 end
 
 ---A slider of the window's Edit Mode dialog for its scale or opacity.
----@param name string
 ---@param field "scale"|"alpha"
----@param min number
----@param max number
 ---@return LibEditModeSetting
-function Window:Slider(name, field, min, max)
+function Window:Slider(field)
+    local slider = Addon.WINDOW_SLIDERS[field]
     return {
         kind = LEM.SettingType.Slider,
-        name = name,
+        name = slider.name,
         default = DEFAULTS[field],
-        minValue = min,
-        maxValue = max,
-        valueStep = 0.05,
+        minValue = slider.min,
+        maxValue = slider.max,
+        valueStep = slider.step,
         ---@param layoutName string
         ---@return number
         get = function(layoutName)
-            local _, _, _, scale, alpha = self:Look(layoutName)
+            local scale, alpha = self:Look(layoutName)
             return field == "scale" and scale or alpha
         end,
         ---@param layoutName string
         ---@param value number
         set = function(layoutName, value)
-            self:Saved(layoutName)[field] = value
-            if layoutName == self.layoutName then self:ApplyLayout(layoutName) end
+            self:SetLook(field, value, layoutName)
         end,
     }
 end
@@ -362,7 +374,8 @@ function Window:ShowRows(count, empty, more)
 end
 
 ---A new, hidden window. `key` names it in the saved layouts and, capitalised, its frame
----("<NAME>CatchesWindow"); `name` names it in Edit Mode.
+---("<NAME>CatchesWindow"); `name` is what the player sees on it
+---while moving it.
 ---@param key string
 ---@param name string
 ---@return AddonWindow
@@ -387,42 +400,50 @@ function Addon.NewBarWindow(key, name)
     window.empty:Hide()
     window.more = Text(frame, "GameFontDisableSmall")
     window.more:Hide()
-    ---@param _ Frame the window's frame
-    ---@param layoutName string
-    ---@param point string
-    ---@param x number
-    ---@param y number
-    local function OnMoved(_, layoutName, point, x, y)
-        window:SavePosition(layoutName, point, x, y)
-    end
-    LEM:AddFrame(frame, OnMoved, { point = DEFAULTS.point, x = DEFAULTS.x, y = DEFAULTS.y }, name)
-    local settings = { window:Slider(L.SCALE, "scale", 0.5, 2), window:Slider(L.OPACITY, "alpha", 0, 1) }
-    for _, setting in ipairs(Addon.AppearanceSettings()) do
-        settings[#settings + 1] = setting
-    end
-    LEM:AddFrameSettings(frame, settings)
+    window.name = name
     windows[#windows + 1] = window
     return window
 end
 
----Hooks the windows to Edit Mode: each layout loaded puts them in place, and while Edit Mode is
----open they show, so they can be moved. Called once the saved data exists.
-function Addon:SetupEditMode()
-    for _, window in ipairs(windows) do
-        window:ApplyLayout(LEM:GetActiveLayoutName())
+---Hands the window to what the player moves frames with, and puts it in its place.
+function Window:SetupPlace()
+    local settings = { self:Slider("scale"), self:Slider("alpha") }
+    for _, setting in ipairs(Addon.AppearanceSettings()) do
+        settings[#settings + 1] = setting
     end
-    ---@param layoutName string?
-    LEM:RegisterCallback("layout", function(layoutName)
-        for _, window in ipairs(windows) do
-            window:ApplyLayout(layoutName)
-        end
-    end)
-    LEM:RegisterCallback("enter", function()
-        self.editing = true
-        self:UpdateCatchWindow()
-    end)
-    LEM:RegisterCallback("exit", function()
-        self.editing = false
-        self:UpdateCatchWindow()
-    end)
+    self.place = LibStub("LibPutItThere-1.0"):New({
+        frame = self.frame,
+        key = assert(self.frame:GetName()) .. "Mover",
+        addon = Addon.NAME,
+        title = self.name,
+        default = DEFAULTS,
+        way = Addon.db.profile.mover,
+        ---@param spot string
+        ---@return LibPutItThereSpot?
+        get = function(spot)
+            return self:Where(spot)
+        end,
+        ---@param spot string
+        ---@param where LibPutItThereSpot?
+        set = function(spot, where)
+            self:SavePosition(spot, where)
+        end,
+        settings = settings,
+        ---@param on boolean
+        onEdit = function(on)
+            Addon.editing = on
+            Addon:UpdateCatchWindow()
+        end,
+        onLayout = function()
+            self:ApplyLayout()
+        end,
+    })
+    self:ApplyLayout()
+end
+
+---Gives every window its place. At login, when the addons that move them are there too.
+function Addon:SetupPlaces()
+    for _, window in ipairs(windows) do
+        window:SetupPlace()
+    end
 end

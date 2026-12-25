@@ -27,9 +27,10 @@ character and per fishing session.
   the tooltips show where they caught what too. Can be switched off.
 - **Subzone or whole zone.** The window covers the subzone you stand in, or the whole zone.
 
-Move the window, and set its size and opacity, in the game's **Edit Mode** (Esc > Edit Mode).
-Each Edit Mode layout keeps its own spot. Its background is see-through until you raise the
-opacity.
+Move the window with what you move the rest with: **ElvUI's** movers (`/moveui`), **EllesmereUI's**
+Unlock Mode, **BlizzMove**, or else the game's **Edit Mode**, where each layout keeps its own spot. A
+button in the options starts it, and there you choose another. The size and opacity are in the
+options too; the background is see-through until you raise the opacity.
 
 **Text:** any font LibSharedMedia knows (ElvUI's and SharedMedia's too), a size, an outline
 (none, thin, thick), high quality Slug rendering on top of any outline, a title and a text colour
@@ -108,7 +109,7 @@ an ID keeps its text as key; no subzone at all is area `0`, the zone itself.
   last catch or of putting it away (also across a `/reload`). The newest 50 are kept.
 - `global.items[itemID]`: the item's name as caught, for when the client has not loaded it.
 - `profile`: the settings, and `layouts[layout][window] = { point, x, y, scale, alpha }` for
-  Edit Mode.
+  Edit Mode, or for the addon that moves the window. ElvUI keeps the position itself.
 
 ### Files
 
@@ -125,7 +126,7 @@ an ID keeps its text as key; no subzone at all is area `0`, the zone itself.
 | `Core\Share.lua` | swapping counts with the guild (AceComm) |
 | `Core\Detect.lua` | the fishing pole and fishing loot |
 | `Core\Appearance.lua` | the windows' font, outline, Slug, colours, shadow and bars (LibSharedMedia, ElvUI-style bar options) |
-| `Core\Window.lua` | the bar list window and its Edit Mode hookup (LibEditMode) |
+| `Core\Window.lua` | the bar list window and what moves it (LibPutItThere) |
 | `Core\CatchWindow.lua` | the catch window's content |
 | `Core\Tooltip.lua` | the item tooltip lines (`TooltipDataProcessor`) |
 | `Core\Commands.lua`, `Core\Options.lua` | `/fcv` and the AceConfig options |

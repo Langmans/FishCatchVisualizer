@@ -80,7 +80,7 @@ local DEFAULTS = {
         barSmooth = false,
         -- How much goes to OAP Debug when it is installed (Core\Debug.lua).
         oapDebug = "metrics",
-        -- Per Edit Mode layout, per window: where it sits and its look (Core\Window.lua).
+        -- Per Edit Mode layout, or addon that moves it, per window: where it sits and its look (Core\Window.lua).
         layouts = {},
     },
     global = { chars = {}, sessions = {}, items = {}, times = {}, records = { stacks = {} }, guild = {} },
@@ -108,12 +108,12 @@ function Addon:OnInitialize()
     self:SetupCommands()
     self:SetupOptions()
     self:SetupTooltip()
-    self:SetupEditMode()
     self:SetupAppearance()
     self:SetupShare()
 end
 
 function Addon:OnEnable()
+    self:SetupPlaces()
     self:RegisterEvent("LOOT_READY", "OnLoot")
     self:RegisterEvent("LOOT_OPENED", "OnLoot")
     self:RegisterEvent("LOOT_CLOSED", "OnLootClosed")

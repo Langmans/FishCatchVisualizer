@@ -6,7 +6,8 @@
 - Catch window while a fishing pole is in hand: bars per item with count and share, for this
   session, this character or all characters; the subzone or the whole zone.
 - Item tooltip: where the item was caught, best share first.
-- Window position, size and opacity in Edit Mode, per layout; see-through by default.
+- The window moves with ElvUI, EllesmereUI, BlizzMove or Edit Mode (per layout); size and opacity in
+  the options; see-through by default.
 - Text settings in the options and in Edit Mode: any LibSharedMedia font, size, outline, high
   quality (Slug) rendering, title and text colour, items in their quality's colour, and a shadow
   with its own colour and x/y offset.

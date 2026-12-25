@@ -1,8 +1,8 @@
 local addonName, ns = ...
 
 -- The options, in the game's own AddOns settings and in a window of their own (`options` of the
--- slash command): the general page, then Profiles. Position, size and opacity of the windows are
--- not here: those are in Blizzard's Edit Mode (Core\Window.lua).
+-- slash command): the general page, then Profiles. The windows are moved with ElvUI, EllesmereUI,
+-- BlizzMove or Blizzard's Edit Mode (Core\Window.lua).
 
 ---@type Addon
 local Addon = ns
@@ -152,6 +152,72 @@ local function AppearanceToggle(name, order, desc)
     return Setting({ type = "toggle", name = name, desc = desc, order = order }, "AppearanceChanged")
 end
 
+---The catch window's scale or opacity.
+---@param field "scale"|"alpha"
+---@param order number
+---@return table
+local function LookOption(field, order)
+    local slider = Addon.WINDOW_SLIDERS[field]
+    return {
+        type = "range",
+        name = slider.name,
+        order = order,
+        min = slider.min,
+        max = slider.max,
+        step = slider.step,
+        isPercent = true,
+        ---@return number
+        get = function()
+            local scale, alpha = Addon.catchWindow:Look()
+            return field == "scale" and scale or alpha
+        end,
+        ---@param _ table AceConfig's info
+        ---@param value number
+        set = function(_, value)
+            Addon.catchWindow:SetLook(field, value)
+        end,
+    }
+end
+
+---What the player moves the window with, if there is a choice.
+---@param order number
+---@return table
+local function MoverOption(order)
+    local lib = LibStub("LibPutItThere-1.0") --[[@as LibPutItThere]]
+    return {
+        type = "select",
+        name = L.MOVER,
+        desc = L.MOVER_DESC,
+        order = order,
+        confirm = true,
+        confirmText = L.MOVER_CONFIRM,
+        ---@return table<string, string>
+        values = function()
+            ---@type table<string, string>
+            local values = {}
+            for _, way in ipairs(lib:GetWays()) do
+                values[way] = lib.names[way]
+            end
+            return values
+        end,
+        ---@return boolean
+        hidden = function()
+            return #lib:GetWays() < 2
+        end,
+        ---@return string?
+        get = function()
+            return Addon.catchWindow.place.way
+        end,
+        ---@param _ table AceConfig's info
+        ---@param way LibPutItThereWay
+        set = function(_, way)
+            local profile = Addon.db.profile --[[@as AddonProfile]]
+            profile.mover = way
+            C_UI.Reload()
+        end,
+    }
+end
+
 ---The Text and bars box: the same profile fields as the windows' Edit Mode dialogs.
 ---@return table
 local function AppearanceOptions()
@@ -268,7 +334,31 @@ function Addon:GetOptionsTable()
                                 sorting = Addon.VIEW_ORDER,
                             }),
                             rows = Setting({ type = "range", name = L.ROWS, order = 4, min = 3, max = 20, step = 1 }),
-                            editMode = { type = "description", name = L.EDIT_MODE_HINT, order = 5 },
+                            scale = LookOption("scale", 5),
+                            alpha = LookOption("alpha", 6),
+                            move = {
+                                type = "execute",
+                                name = L.MOVE,
+                                desc = L.MOVE_DESC,
+                                order = 7,
+                                ---@return boolean
+                                hidden = function()
+                                    return not Addon.catchWindow.place:CanToggle()
+                                end,
+                                func = function()
+                                    Addon.catchWindow.place:Toggle()
+                                end,
+                            },
+                            mover = MoverOption(8),
+                            editMode = {
+                                type = "description",
+                                name = L.EDIT_MODE_HINT,
+                                order = 9,
+                                ---@return boolean
+                                hidden = function()
+                                    return Addon.catchWindow.place:CanToggle()
+                                end,
+                            },
                             appearance = AppearanceOptions(),
                         },
                     },
