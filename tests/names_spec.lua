@@ -1,5 +1,5 @@
 -- Every name the game and other addons see is made from the addon's folder name, so a rename is the
--- folder and the .toc (README > Renaming). Loaded here as "Tester" to prove it.
+-- folder and the .toc (docs/01-how-it-works.md). Loaded here as "Tester" to prove it.
 
 ---A logged-in client whose folder is called Tester.
 ---@return table

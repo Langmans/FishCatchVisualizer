@@ -79,6 +79,7 @@ manual-changelog:
 ignore:
   - annotations
   - coverage
+  - docs
   - media
   - tests
   - fishcatchvisualizer-dev-1.rockspec

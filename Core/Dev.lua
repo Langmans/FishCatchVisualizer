@@ -5,7 +5,7 @@ local _, ns = ...
 -- happens (the window per view and state, fishing loot, a tooltip with places, the options), a
 -- grey chat line says which, then one screenshot. It hooks in like any other addon could. The
 -- whole file is a --@debug@ block, so only a copy straight from the repository has it; off until
--- switched on, English only (README > Screenshots while testing in game).
+-- switched on, English only (docs/01-how-it-works.md).
 
 ---@type Addon
 local Addon = ns
