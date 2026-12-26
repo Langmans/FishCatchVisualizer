@@ -57,7 +57,7 @@ externals:
   # The windows' place by ElvUI, EllesmereUI, BlizzMove or Edit Mode; our own library; the tag is its MINOR.
   Libs/LibPutItThere-1.0:
     url: https://github.com/Langmans/LibPutItThere-1.0.git
-    tag: 2
+    tag: 3
   # The fonts other addons share (ElvUI, SharedMedia); it lives only in CurseForge's svn, pinned
   # to a tag.
   Libs/LibSharedMedia-3.0:
