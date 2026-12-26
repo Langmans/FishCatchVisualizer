@@ -114,7 +114,8 @@ to `<New>.lua` and rename the table inside.
 
 Libraries come from the `.pkgmeta` externals: Ace3 with AceComm (pinned commit, as in
 BattleCry), LibEditMode (tag 19, the first with interface 16001), LibSharedMedia-3.0 (svn tag
-v12.1.3) and LibDataBroker-1.1 (pinned commit, as in BattleCry).
+v12.1.3), LibTakeYourPick-1.0 (our own, by tag: the lists of fonts and textures in the options) and
+LibDataBroker-1.1 (pinned commit, as in BattleCry).
 
 ## Appearance
 

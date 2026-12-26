@@ -262,6 +262,13 @@ describe("the windows' appearance", function()
         assert.are.equal("OUTLINE", window.rows[2].left.font[3])
     end)
 
+    it("picks the font and the texture from lists that show them", function()
+        shown()
+        assert.are.equal("TakeYourPick-Font", option("font").dialogControl)
+        assert.are.equal("TakeYourPick-Statusbar", option("barTexture").dialogControl)
+        assert.is_truthy(LibStub("AceGUI-3.0"):GetWidgetVersion("TakeYourPick-Font"))
+    end)
+
     it("is in the window's Edit Mode dialog too, the same settings", function()
         local client, window = shown()
         local L = client.Addon.L

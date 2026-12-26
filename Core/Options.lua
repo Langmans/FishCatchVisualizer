@@ -129,6 +129,7 @@ local function MediaOption(name, key, mediaType, order)
         type = "select",
         name = name,
         order = order,
+        dialogControl = mediaType == "font" and "TakeYourPick-Font" or "TakeYourPick-Statusbar",
         values = function()
             local values = {}
             for _, medium in ipairs(LibStub("LibSharedMedia-3.0"):List(mediaType)) do
