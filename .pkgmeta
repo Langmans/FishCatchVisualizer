@@ -74,6 +74,11 @@ externals:
     url: https://github.com/tekkub/libdatabroker-1-1.git
     commit: 1a63ede0248c11aa1ee415187c1f9c9489ce3e02
 
+# CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which
+# does not say which CurseForge project it is.
+embedded-libraries:
+  - ace3
+
 # Release notes come from this file instead of the commit log.
 manual-changelog:
   filename: CHANGELOG.md
