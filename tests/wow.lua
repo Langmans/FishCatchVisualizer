@@ -611,6 +611,9 @@ function NewClient(opts)
         self.font = { path, size, flags }
         return true
     end
+    function Region:GetFont()
+        return unpack(self.font or {})
+    end
     function Region:SetShadowOffset(x, y)
         self.shadowOffset = { x, y }
     end
@@ -719,6 +722,7 @@ function NewClient(opts)
         return frame
     end
     UIParent = newRegion({ name = "UIParent" })
+    GameFontHighlightSmall = newRegion({ font = { "Fonts\\FRIZQT__.TTF", 10, "" } })
     WorldFrame = newRegion()
 
     -- The game's tooltip. client.tooltipLines: the lines added since the last hover, { left, right }
