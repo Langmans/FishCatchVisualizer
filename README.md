@@ -67,4 +67,4 @@ AddOns > FishCatchVisualizer.
 
 ## License
 
-MIT
+MIT. The libraries it brings keep [their own](https://github.com/Langmans/FishCatchVisualizer/blob/main/Licenses/README.md).
